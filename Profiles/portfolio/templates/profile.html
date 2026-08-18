@@ -19,7 +19,12 @@
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025;pointer-events:none;z-index:0;}
+/* Space starfield canvas */
+#stars{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.018;pointer-events:none;z-index:1;}
 #spb{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2));z-index:300;width:0%;}
 #cur{position:fixed;width:8px;height:8px;background:var(--c1);border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .15s,height .15s;}
 #cur-r{position:fixed;width:32px;height:32px;border:1px solid rgba(0,212,255,.35);border-radius:50%;pointer-events:none;z-index:998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
@@ -31,7 +36,7 @@ nav.s{background:rgba(4,6,8,.88);backdrop-filter:blur(24px);border-bottom:1px so
 .nav-links a{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-decoration:none;letter-spacing:.08em;transition:color .2s;}
 .nav-links a:hover{color:var(--c1);}
 @media(max-width:680px){.nav-links{display:none;}}
-#hero{min-height:100vh;padding:0 6vw;display:flex;align-items:center;position:relative;overflow:hidden;}
+#hero{min-height:100vh;padding:0 6vw;display:flex;align-items:center;position:relative;overflow:hidden;z-index:2;}
 @media(max-width:900px){#hero{padding-top:100px;padding-bottom:60px;}}
 #hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 70% at 30% 50%,black 30%,transparent 100%);pointer-events:none;}
 .orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
@@ -60,8 +65,8 @@ h1.name .outline{-webkit-text-stroke:1.5px var(--c1);color:transparent;font-styl
 .scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.12em;animation:fu 1s 1.4s both;}
 .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--c1),transparent);animation:scrollPulse 1.8s ease-in-out infinite;}
 @keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
-.divider{height:1px;margin:0 6vw;background:linear-gradient(90deg,transparent,var(--border),transparent);}
-section{padding:90px 6vw;position:relative;}
+.divider{height:1px;margin:0 6vw;background:linear-gradient(90deg,transparent,var(--border),transparent);position:relative;z-index:2;}
+section{padding:90px 6vw;position:relative;z-index:2;}
 .sec-label{font-family:var(--mono);font-size:.65rem;color:var(--c1);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.8rem;}
 .sec-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--c1);opacity:.4;}
 .sec-title{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);font-style:italic;margin-bottom:3rem;line-height:1.1;}
@@ -124,7 +129,7 @@ section{padding:90px 6vw;position:relative;}
 .contact-links{margin-top:2.5rem;display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;}
 .c-link{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.75rem;color:var(--muted);text-decoration:none;padding:.6rem 1.2rem;border:1px solid var(--border);border-radius:50px;transition:all .25s;letter-spacing:.06em;}
 .c-link:hover{border-color:var(--c1);color:var(--c1);background:rgba(0,212,255,.04);}
-footer{border-top:1px solid var(--border);padding:1.6rem 6vw;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.68rem;color:var(--muted);flex-wrap:wrap;gap:.5rem;}
+footer{border-top:1px solid var(--border);padding:1.6rem 6vw;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.68rem;color:var(--muted);flex-wrap:wrap;gap:.5rem;position:relative;z-index:2;}
 footer span:last-child{color:var(--c1);}
 @keyframes fu{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
 .rev{opacity:0;transform:translateY(24px);transition:opacity .65s,transform .65s;}
@@ -132,6 +137,9 @@ footer span:last-child{color:var(--c1);}
 </style>
 </head>
 <body>
+<!-- Moving space dots / starfield -->
+<canvas id="stars"></canvas>
+
 <div id="spb"></div>
 <div id="cur"></div>
 <div id="cur-r"></div>
@@ -309,6 +317,7 @@ footer span:last-child{color:var(--c1);}
 </footer>
 
 <script>
+/* ── Cursor ── */
 const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
@@ -317,19 +326,87 @@ document.querySelectorAll('a,button').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='48px';curR.style.height='48px';});
   el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';curR.style.width='32px';curR.style.height='32px';});
 });
+
+/* ── Scroll progress ── */
 const spb=document.getElementById('spb');
 window.addEventListener('scroll',()=>{
   spb.style.width=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+'%';
   document.getElementById('nav').classList.toggle('s',window.scrollY>40);
 });
+
+/* ── Typed roles ── */
 const roles=['Full-Stack Developer','Django REST Expert','React.js Developer','MCA Graduate','Python Engineer','Flutter Developer'];
 let ri=0,ci=0,del=false;
 const tel=document.getElementById('typed');
 function type(){const w=roles[ri];tel.textContent=del?w.slice(0,ci--):w.slice(0,ci++);let d=del?40:80;if(!del&&ci>w.length){del=true;d=1600;}else if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;d=350;}setTimeout(type,d);}
 setTimeout(type,1000);
+
+/* ── Reveal on scroll ── */
 const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('vis');});},{threshold:.1});
 document.querySelectorAll('.rev,.tl-item,.proj-card').forEach(el=>obs.observe(el));
 document.querySelectorAll('.proj-card').forEach((c,i)=>c.style.transitionDelay=(i*.09)+'s');
+
+/* ── Moving Space Starfield ── */
+(function(){
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let w, h, stars = [];
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Create stars
+  const STAR_COUNT = Math.min(180, Math.floor((w * h) / 9000));
+  for(let i=0; i<STAR_COUNT; i++){
+    stars.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      z: Math.random() * 0.8 + 0.2,          // depth
+      size: Math.random() * 1.6 + 0.3,
+      speed: Math.random() * 0.15 + 0.03,
+      opacity: Math.random() * 0.6 + 0.2,
+      twinkle: Math.random() * Math.PI * 2
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+
+    for(let s of stars){
+      // move slowly downward + slight horizontal drift
+      s.y += s.speed * s.z;
+      s.x += Math.sin(s.twinkle) * 0.08 * s.z;
+
+      // wrap around
+      if(s.y > h + 10){ s.y = -10; s.x = Math.random() * w; }
+      if(s.x < -10) s.x = w + 10;
+      if(s.x > w + 10) s.x = -10;
+
+      // twinkle
+      s.twinkle += 0.02 + s.z * 0.01;
+      const alpha = s.opacity * (0.55 + 0.45 * Math.sin(s.twinkle));
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size * s.z, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(180, 220, 255, ${alpha})`;
+      ctx.fill();
+
+      // tiny glow for brighter stars
+      if(s.size > 1.1){
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * s.z * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 212, 255, ${alpha * 0.15})`;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
