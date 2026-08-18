@@ -246,38 +246,6 @@ footer span:last-child{color:var(--c1);}
        
        Django resolves {% static '...' %} → /static/images/profile/sobin.jpg
        ══════════════════════════════════════════════════════ -->
-  <div class="profile-card">
-    <div class="profile-wrap">
-      <div class="profile-frame"></div>
-      <div class="corner corner-tl"></div>
-      <div class="corner corner-tr"></div>
-      <div class="corner corner-bl"></div>
-      <div class="corner corner-br"></div>
-
-      <div class="profile-img-wrap">
-
-        <img
-          src='images/profile/sobin.jpg'
-          alt="Sobin Thomas Sony"
-          loading="eager"
-          onerror="
-            this.style.display='none';
-            document.getElementById('photo-fallback').style.display='flex';
-          "
-        />
-
-        <!-- Shows if sobin.jpg is not found in static folder -->
-        <div class="photo-fallback" id="photo-fallback">
-          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <p>Add your photo at:<br><code style="color:var(--c1);">static/images/profile/sobin.jpg</code></p>
-        </div>
-
-        <div class="photo-name">Sobin Thomas Sony</div>
-      </div>
-
-      <div class="avail-badge"><span class="status-dot"></span>Open to opportunities · Kerala, India</div>
-    </div>
-  </div>
 
   <div class="scroll-hint"><div class="scroll-line"></div><span>scroll</span></div>
 </section>
